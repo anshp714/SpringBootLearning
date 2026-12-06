@@ -1,15 +1,19 @@
 package com.java.SecurityApp.SecurityApplication.entities;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.AnyDiscriminatorImplicitValues;
-import org.jspecify.annotations.Nullable;
+import lombok.*;
+
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
-
+@Getter
+@Setter
 @Entity
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
 public class User implements UserDetails {
 
     @Id
@@ -19,6 +23,8 @@ public class User implements UserDetails {
     @Column(unique = true)
     private String email;
     private String password;
+    private String name;
+
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -26,7 +32,8 @@ public class User implements UserDetails {
     }
 
     @Override
-    public @Nullable String getPassword() {
+    public String getPassword() {
+
         return this.password;
     }
 
