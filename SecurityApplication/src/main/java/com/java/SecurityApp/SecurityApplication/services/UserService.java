@@ -32,12 +32,16 @@ public class UserService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         return userRepository.findByEmail(username)
-                .orElseThrow(() -> new ResourceNotFoundException("User with email" + username + " not found"));
+                .orElseThrow(() -> new BadCredentialsException("User with email" + username + " not found"));
     }
 
     public User getUserById(Long userId){
         return userRepository.findById(userId).orElseThrow(() -> new ResourceNotFoundException("User with id" + userId +
                 " not found"));
+    }
+
+    public User getUserByEmail(String email){
+        return userRepository.findByEmail(email).orElse(null);
     }
 
     public UserDto signUp(SignUpDto signUpDto) {
@@ -52,6 +56,9 @@ public class UserService implements UserDetailsService {
     }
 
 
+    public User save(User newUser) {
+        return userRepository.save(newUser);
+    }
 }
 
 
